@@ -1,0 +1,71 @@
+db.products.insertmany([
+ {
+ name:"laptop",
+ brand:"branda",
+ features:[
+ {name:"processor",value:"intel i7"},
+ {name:"ram",value:"16gb"},
+ {name:"storage",value:"512gb"}
+]
+ reviews:[
+{user:"alice",rating:5,comment:"excelent!"},
+{user:"bod",rating:4,comment:"very good"},
+{user:"charlie",rating:3,comment:"avreage"}
+]
+}
+{
+name:"smartphone",
+brand:"brandb",
+features:[
+{name:"processor",value:"snapdragon 888"},
+{name:"ram",value:"8gb"},
+{name:"storage",value:"256gb"}
+]
+reviews:[
+{user:"dave",rating:4,comment:"good phone"},
+{user:"eve",rating:2,comment:"not satisfies"}
+]
+}
+])
+db.Products.insertMany([
+  {
+    name: "Laptop",
+    brand: "BrandA",
+    features: [
+      { name: "Processor", value: "Intel i7" },
+      { name: "RAM", value: "16GB" },
+      { name: "Storage", value: "512GB SSD" }
+    ],
+    reviews: [
+      { user: "Alice", rating: 5, comment: "Excellent!" },
+      { user: "Bob", rating: 4, comment: "Very good" },
+      { user: "Charlie", rating: 3, comment: "Average" }
+    ]
+  },
+  {
+    name: "Smartphone",
+    brand: "BrandB",
+    features: [
+      { name: "Processor", value: "Snapdragon 888" },
+      { name: "RAM", value: "8GB" },
+      { name: "Storage", value: "256GB" }
+    ],
+    reviews: [
+      { user: "Dave", rating: 4, comment: "Good phone" },
+      { user: "Eve", rating: 2, comment: "Not satisfied" }
+    ]
+  }
+])
+db.Products.find(
+   { name: "smartphone"},
+   { reviews: { $ elematch : 1 }}
+ ).pretty()
+
+retailDB> db.Products.find(
+   { name: "Smartphone" },
+   { reviews:{$slice: 1 }}
+  ).pretty()
+db.Products.find(
+  { name: "Smartphone" },
+  { reviews: { $slice: 1 } }
+).pretty()
